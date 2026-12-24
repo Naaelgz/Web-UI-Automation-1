@@ -1,0 +1,157 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-12-24T15:29:07.937Z",
+    "end": "2026-12-24T15:29:18.657Z",
+    "duration": 10720,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "470f0056-1225-497b-96e4-5155a274dfe1",
+      "title": "",
+      "fullFile": "E:\\QA AUTOMATION\\Web UI Automation\\TEST\\test\\login.js",
+      "file": "\\test\\login.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "b65b06a5-0d6e-4b8a-b452-4fc8f43fa5d6",
+          "title": "Open Belajar Bareng",
+          "fullFile": "E:\\QA AUTOMATION\\Web UI Automation\\TEST\\test\\login.js",
+          "file": "\\test\\login.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Open Belajar Bareng\"",
+              "fullTitle": "Open Belajar Bareng \"before all\" hook in \"Open Belajar Bareng\"",
+              "timedOut": false,
+              "duration": 1938,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(120000);\nlet options = new chrome.Options();\noptions.addArguments(\"--disable-features=PasswordLeakDetection\");\noptions.setUserPreferences({\n    \"credentials_enable_service\": false,\n    \"profile.password_manager_enabled\": false,\n    \"profile.password_manager_leak_detection\": false\n});\ndriver = await new Builder()\n    .forBrowser(\"chrome\")\n    .setChromeOptions(options)\n    .build();\nawait driver.get(\"https://belajar-bareng.onrender.com\");",
+              "err": {},
+              "uuid": "1b44db0b-03c4-48b3-b1e8-bade94b12613",
+              "parentUUID": "b65b06a5-0d6e-4b8a-b452-4fc8f43fa5d6",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Open Belajar Bareng\"",
+              "fullTitle": "Open Belajar Bareng \"after all\" hook in \"Open Belajar Bareng\"",
+              "timedOut": false,
+              "duration": 4523,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(0);\nif (!driver) return;\nconsole.log(\"Test selesai. Tekan Enter di terminal untuk menutup browser.\");\nawait new Promise(resolve => process.stdin.once(\"data\", resolve));\nprocess.stdin.pause();\nawait driver.quit().catch(() => {});\ndriver = null;",
+              "err": {},
+              "uuid": "24d36e19-380d-4da8-8c46-6c97dceb21f9",
+              "parentUUID": "b65b06a5-0d6e-4b8a-b452-4fc8f43fa5d6",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Should login successfully",
+              "fullTitle": "Open Belajar Bareng Should login successfully",
+              "timedOut": false,
+              "duration": 589,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let usernameInput = await driver.wait(\n    until.elementLocated(By.id(\"username\")),\n    60000\n);\nlet passwordInput = await driver.findElement(By.id(\"password\"));\nlet loginButton = await driver.findElement(By.id(\"sign-in-submit\"));\nawait usernameInput.sendKeys(\"belajarbareng\");\nawait passwordInput.sendKeys(\"belajarbareng\");\nawait loginButton.click();\nawait driver.wait(until.urlContains(\"/users\"), 30000);\nlet usersHeading = await driver.wait(\n    until.elementLocated(By.xpath(\"//h2[normalize-space()='List Users']\")),\n    30000\n);\nassert.strictEqual(await usersHeading.isDisplayed(), true);\nassert.strictEqual(await driver.getTitle(), \"User Management\");",
+              "err": {},
+              "uuid": "2cea262e-c261-4755-b3bd-704a26264222",
+              "parentUUID": "b65b06a5-0d6e-4b8a-b452-4fc8f43fa5d6",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Should add new user",
+              "fullTitle": "Open Belajar Bareng Should add new user",
+              "timedOut": false,
+              "duration": 3666,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "let namaUser = \"KEPIN\";\nawait driver.findElement(By.id(\"add-user-button\")).click();\nlet newUsername = await driver.wait(\n    until.elementLocated(By.id(\"add-username\")),\n    10000\n);\nawait newUsername.sendKeys(namaUser);\nawait driver.findElement(By.id(\"add-user-age\")).sendKeys(\"25\");\nawait driver.findElement(By.id(\"submit-new-user\")).click();\n// Kembali ke List Users\nawait driver.sleep(3000);\nawait driver.findElement(\n    By.xpath(\"//button[contains(normalize-space(),'List')]\")\n).click();\nlet newUser = await driver.wait(\n    until.elementLocated(\n        By.xpath(`//div[@class='user-info']/h3[normalize-space()='${namaUser}']`)\n    ),\n    30000\n);\nassert.ok((await newUser.getAttribute(\"textContent\")).includes(namaUser));",
+              "err": {},
+              "uuid": "5e3a788d-5ccf-44ae-8323-b4cff38dccf6",
+              "parentUUID": "b65b06a5-0d6e-4b8a-b452-4fc8f43fa5d6",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "2cea262e-c261-4755-b3bd-704a26264222",
+            "5e3a788d-5ccf-44ae-8323-b4cff38dccf6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 4255,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 90000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 90000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.1.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
